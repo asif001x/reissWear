@@ -1,0 +1,49 @@
+{
+  "name": "@shop/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": "^24.15.0"
+  },
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/scripts/seed.js",
+    "seed:dev": "node src/scripts/seed-dev.js",
+    "roles:report": "node src/scripts/roles-report.js",
+    "admin:bootstrap": "node src/scripts/create-super-admin.js",
+    "payments:migrate": "node src/scripts/payments-migrate.js",
+    "currency:audit": "node src/scripts/currency-audit.js",
+    "sales:backfill": "node src/scripts/sales-backfill.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --max-warnings=0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1179.0",
+    "@aws-sdk/s3-request-presigner": "^3.1179.0",
+    "@shop/shared": "*",
+    "argon2": "^0.45.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jose": "^6.2.16",
+    "mongoose": "^9.13.1",
+    "multer": "^2.5.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "resend": "^6.41.0",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.4.0",
+    "nodemon": "^3.1.14",
+    "pino-pretty": "^13.2.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "watch": ["src", ".env", "../packages/shared/src"],
+  "ext": "js,json",
+  "ignore": ["src/**/__tests__/**", "uploads/**"]
+}

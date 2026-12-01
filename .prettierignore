@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+package-lock.json
+backend/uploads/
+# Markdown is hand-formatted (wide tables); Prettier would reflow the docs.
+*.md

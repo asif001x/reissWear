@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # One root entry covers every workspace (shared, backend, frontend): they share the root
+  # package-lock.json. Minor and patch updates arrive as one grouped PR per week; major
+  # updates come one PR each, so breaking changes are reviewed separately.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore(deps)
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore(ci)

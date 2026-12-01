@@ -1,0 +1,27 @@
+# Local development infrastructure only (not for production).
+#   docker compose up -d     → MongoDB single-node replica set on :27017
+#   (Email goes through the Resend API only, ADR-023: there is no local SMTP catcher.)
+#   docker compose down      → stop (data kept in the mongo-data volume)
+services:
+  mongo:
+    image: mongo:8
+    command: ['--replSet', 'rs0', '--bind_ip_all']
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    # Initiates the replica set on first start; afterwards just reports status.
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }"
+      interval: 10s
+      timeout: 10s
+      start_period: 20s
+      retries: 10
+
+volumes:
+  mongo-data:

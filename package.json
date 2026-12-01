@@ -1,0 +1,38 @@
+{
+  "name": "mern-ecommerce",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MERN e-commerce management system: customer storefront + RBAC admin dashboard",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": "^24.15.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "concurrently --names api,web --prefix-colors blue,magenta \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm run dev -w @shop/backend",
+    "dev:frontend": "npm run dev -w @shop/frontend",
+    "build": "npm run build -w @shop/frontend",
+    "test": "npm run test -w @shop/shared -w @shop/backend -w @shop/frontend",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
+  }
+}
