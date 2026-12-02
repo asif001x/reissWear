@@ -15,7 +15,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://backendecommerce-puce.vercel.app/api/:path*"
+      "destination": "https://reiss-wear-git-main-asif-7703.vercel.app/api/:path*"
     },
     { "source": "/((?!api/|_vercel/|assets/).*)", "destination": "/index.html" }
   ]
